@@ -1,0 +1,16 @@
+# OpenAI Codex CLI Configuration (~/.codex/config.toml)
+# Konfigurasi baseline untuk Codex CLI
+
+# Pilihan Model & Tingkat Penalaran (low, medium, high)
+model = "gpt-5.2-codex"
+model_reasoning_effort = "medium"
+
+# Konfigurasi Terminal
+[terminal]
+timeout_seconds = 120
+
+# Integrasi Model Context Protocol (MCP) servers (opsional)
+# [mcp_servers.filesystem]
+# command = "npx"
+# args = ["-y", "@modelcontextprotocol/server-filesystem", "."]
+# enabled = true

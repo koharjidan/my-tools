@@ -26,6 +26,10 @@ if [ -f "$REPO_DIR/ai/setup-antigravity.sh" ]; then
   ln -sf "$REPO_DIR/ai/setup-antigravity.sh" "$INSDIR/setup-antigravity"
 fi
 
+if [ -f "$REPO_DIR/ai/setup-codex.sh" ]; then
+  ln -sf "$REPO_DIR/ai/setup-codex.sh" "$INSDIR/setup-codex"
+fi
+
 if [ -f "$REPO_DIR/php/composer.phar" ]; then
   ln -sf "$REPO_DIR/php/composer.phar" "$INSDIR/composer"
 fi
@@ -41,6 +45,7 @@ echo "      - run-sync     -> $REPO_DIR/git/run-sync.sh"
 echo "      - github-sync  -> $REPO_DIR/git/github-sync.sh"
 [ -f "$REPO_DIR/ai/setup-hermes.sh" ] && echo "      - setup-hermes      -> $REPO_DIR/ai/setup-hermes.sh"
 [ -f "$REPO_DIR/ai/setup-antigravity.sh" ] && echo "      - setup-antigravity -> $REPO_DIR/ai/setup-antigravity.sh"
+[ -f "$REPO_DIR/ai/setup-codex.sh" ] && echo "      - setup-codex       -> $REPO_DIR/ai/setup-codex.sh"
 [ -f "$REPO_DIR/php/composer.phar" ] && echo "      - composer    -> $REPO_DIR/php/composer.phar"
 [ -f "$REPO_DIR/php/phpbrew.phar" ] && echo "      - phpbrew     -> $REPO_DIR/php/phpbrew.phar"
 

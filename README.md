@@ -11,6 +11,7 @@ Kumpulan utilitas CLI dan helper tools sehari-hari untuk Linux/Unix.
 | `github-sync` | `git/github-sync.sh` | Melakukan sinkronisasi otomatis ke seluruh repositori Git di dalam direktori GitHub (`$HOME/Github` atau nilai `$GITHUB_DIR`). |
 | `setup-hermes` | `ai/setup-hermes.sh` | Skrip instalasi otomatis dan inisialisasi konfigurasi awal Hermes Agent (Nous Research). |
 | `setup-antigravity` | `ai/setup-antigravity.sh` | Skrip instalasi otomatis, pembaruan, dan inisialisasi konfigurasi awal Google Antigravity CLI (`agy`). |
+| `setup-codex` | `ai/setup-codex.sh` | Skrip instalasi otomatis dari awal dan inisialisasi konfigurasi awal OpenAI Codex CLI (`codex`). |
 | `composer` | `php/composer.phar` | PHP Dependency Manager. |
 | `phpbrew` | `php/phpbrew.phar` | Utilitas untuk membangun dan mengelola instalasi multi-versi PHP. |
 
@@ -98,9 +99,22 @@ setup-antigravity
 ```
 Skrip ini akan:
 1. Memeriksa dependensi (`curl`).
-2. Memeriksa apakah `agy` sudah terpasang (jika sudah, menjalankan `agy update`, jika belum, mengunduh dari installer resmi `https://antigravity.google/cli/install.sh`).
+2. Mengunduh dan menginstal dari installer resmi (`https://antigravity.google/cli/install.sh`).
 3. Mengonfigurasi integrasi shell dan path (`agy install`).
 4. Menyiapkan folder `~/.gemini/antigravity-cli/` dan template `settings.json`.
+
+### 6. `setup-codex` (OpenAI Codex CLI)
+Menginstal dan menyiapkan konfigurasi awal untuk **OpenAI Codex CLI (`codex`)**:
+```bash
+setup-codex
+# atau langsung dari folder repo:
+./ai/setup-codex.sh
+```
+Skrip ini akan:
+1. Memeriksa dependensi (`curl`, `bash`).
+2. Menginstal Codex CLI dari awal melalui standalone installer resmi (`https://chatgpt.com/codex/install.sh`) dengan fallback npm (`@openai/codex`).
+3. Menyiapkan direktori `~/.codex/` dan file template konfigurasi awal `config.toml`.
+4. Memberikan panduan autentikasi (`codex login` atau `OPENAI_API_KEY`) dan eksekusi sesi interaktif (`codex`) maupun one-shot (`codex exec`).
 
 ---
 

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 INSDIR="${INSDIR:-$HOME/.local/bin}"
-TOOLS=("sync-git" "run-sync" "github-sync" "setup-hermes" "setup-antigravity" "composer" "phpbrew")
+TOOLS=("sync-git" "run-sync" "github-sync" "setup-hermes" "setup-antigravity" "setup-codex" "composer" "phpbrew")
 
 echo "==> Removing tools from $INSDIR..."
 

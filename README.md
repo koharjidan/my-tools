@@ -10,6 +10,7 @@ Kumpulan utilitas CLI dan helper tools sehari-hari untuk Linux/Unix.
 | `run-sync` | `git/run-sync.sh` | Menjalankan `sync-git` dengan memeriksa keberadaan `ssh-agent` aktif atau memuat ssh-agent sementara secara otomatis. |
 | `github-sync` | `git/github-sync.sh` | Melakukan sinkronisasi otomatis ke seluruh repositori Git di dalam direktori GitHub (`$HOME/Github` atau nilai `$GITHUB_DIR`). |
 | `setup-hermes` | `ai/setup-hermes.sh` | Skrip instalasi otomatis dan inisialisasi konfigurasi awal Hermes Agent (Nous Research). |
+| `setup-antigravity` | `ai/setup-antigravity.sh` | Skrip instalasi otomatis, pembaruan, dan inisialisasi konfigurasi awal Google Antigravity CLI (`agy`). |
 | `composer` | `php/composer.phar` | PHP Dependency Manager. |
 | `phpbrew` | `php/phpbrew.phar` | Utilitas untuk membangun dan mengelola instalasi multi-versi PHP. |
 
@@ -87,6 +88,19 @@ Skrip ini akan:
 2. Menjalankan installer resmi Hermes Agent CLI.
 3. Menyiapkan folder `~/.hermes/` dengan konfigurasi awal `config.yaml` dan template kredensial `.env`.
 4. Memberikan panduan pengisian API key dan peluncuran perintah `hermes setup` / `hermes`.
+
+### 5. `setup-antigravity` (Google Antigravity CLI)
+Menginstal, memperbarui, dan menyiapkan konfigurasi awal untuk **Google Antigravity CLI (`agy`)**:
+```bash
+setup-antigravity
+# atau langsung dari folder repo:
+./ai/setup-antigravity.sh
+```
+Skrip ini akan:
+1. Memeriksa dependensi (`curl`).
+2. Memeriksa apakah `agy` sudah terpasang (jika sudah, menjalankan `agy update`, jika belum, mengunduh dari installer resmi `https://antigravity.google/cli/install.sh`).
+3. Mengonfigurasi integrasi shell dan path (`agy install`).
+4. Menyiapkan folder `~/.gemini/antigravity-cli/` dan template `settings.json`.
 
 ---
 

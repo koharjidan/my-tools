@@ -1,0 +1,11 @@
+{
+  "$schema": "https://antigravity.google/schemas/settings.json",
+  "theme": "dark",
+  "defaultEffort": "medium",
+  "sandbox": {
+    "enabled": true
+  },
+  "terminal": {
+    "bell": false
+  }
+}

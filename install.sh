@@ -9,6 +9,7 @@ mkdir -p "$INSDIR"
 
 # Ensure all scripts have execute permissions
 chmod +x "$REPO_DIR"/git/*.sh
+[ -d "$REPO_DIR/ai" ] && chmod +x "$REPO_DIR"/ai/*.sh
 [ -f "$REPO_DIR/php/composer.phar" ] && chmod +x "$REPO_DIR/php/composer.phar"
 [ -f "$REPO_DIR/php/phpbrew.phar" ] && chmod +x "$REPO_DIR/php/phpbrew.phar"
 
@@ -16,6 +17,10 @@ chmod +x "$REPO_DIR"/git/*.sh
 ln -sf "$REPO_DIR/git/sync.sh" "$INSDIR/sync-git"
 ln -sf "$REPO_DIR/git/run-sync.sh" "$INSDIR/run-sync"
 ln -sf "$REPO_DIR/git/github-sync.sh" "$INSDIR/github-sync"
+
+if [ -f "$REPO_DIR/ai/setup-hermes.sh" ]; then
+  ln -sf "$REPO_DIR/ai/setup-hermes.sh" "$INSDIR/setup-hermes"
+fi
 
 if [ -f "$REPO_DIR/php/composer.phar" ]; then
   ln -sf "$REPO_DIR/php/composer.phar" "$INSDIR/composer"
@@ -27,9 +32,10 @@ fi
 
 echo "==> Installation complete!"
 echo "    Installed symlinks in $INSDIR:"
-echo "      - sync-git    -> $REPO_DIR/git/sync.sh"
-echo "      - run-sync    -> $REPO_DIR/git/run-sync.sh"
-echo "      - github-sync -> $REPO_DIR/git/github-sync.sh"
+echo "      - sync-git     -> $REPO_DIR/git/sync.sh"
+echo "      - run-sync     -> $REPO_DIR/git/run-sync.sh"
+echo "      - github-sync  -> $REPO_DIR/git/github-sync.sh"
+[ -f "$REPO_DIR/ai/setup-hermes.sh" ] && echo "      - setup-hermes -> $REPO_DIR/ai/setup-hermes.sh"
 [ -f "$REPO_DIR/php/composer.phar" ] && echo "      - composer    -> $REPO_DIR/php/composer.phar"
 [ -f "$REPO_DIR/php/phpbrew.phar" ] && echo "      - phpbrew     -> $REPO_DIR/php/phpbrew.phar"
 

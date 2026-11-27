@@ -1,0 +1,29 @@
+# Hermes Agent Default Configuration (~/.hermes/config.yaml)
+# Konfigurasi non-secret untuk Hermes Agent (Nous Research)
+
+# Model default (contoh provider: openrouter, anthropic, openai, atau custom endpoint)
+# Pilihan populer:
+#   - openrouter/nousresearch/hermes-3-llama-3.1-405b
+#   - openrouter/anthropic/claude-3-7-sonnet
+#   - openai/gpt-4o
+model: "openrouter/nousresearch/hermes-3-llama-3.1-405b"
+
+# Pengaturan generasi
+temperature: 0.7
+max_tokens: 4096
+
+# Memory & Konteks
+memory:
+  enabled: true
+  cross_session: true
+
+# Terminal Backend
+terminal:
+  backend: "local"
+  timeout_seconds: 60
+
+# Built-in Tools
+tools:
+  terminal: true
+  web_search: true
+  file_ops: true

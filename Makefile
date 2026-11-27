@@ -14,5 +14,5 @@ uninstall:
 
 test:
 	@echo "Checking bash script syntax..."
-	@bash -n install.sh remove.sh git/*.sh
+	@bash -n install.sh remove.sh git/*.sh ai/*.sh
 	@echo "All syntax checks passed."

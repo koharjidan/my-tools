@@ -9,6 +9,7 @@ Kumpulan utilitas CLI dan helper tools sehari-hari untuk Linux/Unix.
 | `sync-git` | `git/sync.sh` | Memindai sub-direktori direktori aktif, memeriksa branch & uncommitted changes, lalu menjalankan `git pull --ff-only` dan `git push`. |
 | `run-sync` | `git/run-sync.sh` | Menjalankan `sync-git` dengan memeriksa keberadaan `ssh-agent` aktif atau memuat ssh-agent sementara secara otomatis. |
 | `github-sync` | `git/github-sync.sh` | Melakukan sinkronisasi otomatis ke seluruh repositori Git di dalam direktori GitHub (`$HOME/Github` atau nilai `$GITHUB_DIR`). |
+| `setup-hermes` | `ai/setup-hermes.sh` | Skrip instalasi otomatis dan inisialisasi konfigurasi awal Hermes Agent (Nous Research). |
 | `composer` | `php/composer.phar` | PHP Dependency Manager. |
 | `phpbrew` | `php/phpbrew.phar` | Utilitas untuk membangun dan mengelola instalasi multi-versi PHP. |
 
@@ -73,6 +74,19 @@ github-sync
 # Atau arahkan ke direktori custom:
 GITHUB_DIR="/path/to/my-repos" github-sync
 ```
+
+### 4. `setup-hermes` (Hermes Agent)
+Menginstal dan menyiapkan konfigurasi awal untuk **Hermes Agent** dari Nous Research:
+```bash
+setup-hermes
+# atau langsung dari folder repo:
+./ai/setup-hermes.sh
+```
+Skrip ini akan:
+1. Memeriksa dependensi (`curl`, `git`, `python3`).
+2. Menjalankan installer resmi Hermes Agent CLI.
+3. Menyiapkan folder `~/.hermes/` dengan konfigurasi awal `config.yaml` dan template kredensial `.env`.
+4. Memberikan panduan pengisian API key dan peluncuran perintah `hermes setup` / `hermes`.
 
 ---
 
